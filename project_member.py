@@ -3,9 +3,7 @@ from datetime import datetime, timedelta
 import sqlite3
 import customtkinter as ctk
 
-# ==========================================
 # 1. テーマ（スキン）とポイントの定義
-# ==========================================
 DB_NAME = "schedule.db"
 
 STAGE_POINTS = {
@@ -50,9 +48,8 @@ SKIN_PRESETS = {
 }
 
 
-# ==========================================
+
 # 2. データベース管理クラス (SQLite)
-# ==========================================
 class TaskDB:
 
     def __init__(self):
@@ -233,9 +230,8 @@ class TaskDB:
 db = TaskDB()
 
 
-# ==========================================
 # 3. スキンショップ & トロフィー画面 (CTkToplevel)
-# ==========================================
+
 class ShopPopup(ctk.CTkToplevel):
 
     def __init__(self, master, on_update_callback=None):
@@ -268,7 +264,7 @@ class ShopPopup(ctk.CTkToplevel):
         badges_box = ctk.CTkFrame(trophy_frame, fg_color="transparent")
         badges_box.pack(pady=(0, 8))
 
-        # トロフィー解放判定（総得点基準）
+        # トロフィー解放時の判定
         t_bronze = "🥉 銅 (100pt)" if self.total_points >= 100 else "🔒 銅 (100pt)"
         t_silver = "🥈 銀 (300pt)" if self.total_points >= 300 else "🔒 銀 (300pt)"
         t_gold = "🥇 金 (600pt)" if self.total_points >= 600 else "🔒 金 (600pt)"
@@ -382,10 +378,8 @@ class ShopPopup(ctk.CTkToplevel):
             self.on_update_callback()
         self.destroy()
 
-
-# ==========================================
 # 4. タスク管理ポップアップ (CTkToplevel)
-# ==========================================
+
 class TaskPopup(ctk.CTkToplevel):
 
     def __init__(self, master, year, month, day, on_update_callback=None):
@@ -529,10 +523,8 @@ class TaskPopup(ctk.CTkToplevel):
         self.notify_change()
         self.destroy()
 
-
-# ==========================================
 # 5. メインカレンダー画面 (CTk)
-# ==========================================
+
 class CalendarApp(ctk.CTk):
 
     def __init__(self):
@@ -739,9 +731,8 @@ class CalendarApp(ctk.CTk):
         self.render_calendar()
 
 
-# ==========================================
 # 6. アプリケーション起動
-# ==========================================
+
 if __name__ == "__main__":
     ctk.set_appearance_mode("System")
     ctk.set_default_color_theme("blue")
